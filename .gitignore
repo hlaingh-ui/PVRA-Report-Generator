@@ -1,0 +1,47 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# Uploaded files (VERY IMPORTANT for your app)
+uploads/
+temp/
+data/
+
+# Generated outputs (Word reports, zip files)
+output/
+reports/
+*.docx
+*.zip
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Testing / coverage
+.coverage
+htmlcov/
