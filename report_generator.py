@@ -12,7 +12,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
 APP_TITLE = "PVRA Kobo Excel to Village Word Reports"
-MAIN_SHEET = "PVRA Village Assessment Form"
+MAIN_SHEET_CANDIDATES = ["PVRA Finding", "PVRA Village Assessment Form"]
 REPEAT_SHEETS = {
     "livelihood_repeat": "Livelihood Information",
     "agriculture_repeat": "Agri Information",
@@ -23,7 +23,8 @@ REPEAT_SHEETS = {
 }
 
 FIELD_ALIASES = {
-    "village_name": ["village_name_mm", "ကျေးရွာအမည်"],
+    # Main row
+    "village_name": ["village_name_mm", "village_name", "ကျေးရွာအမည်"],
     "district_name": ["district_name", "ခရိုင်အမည်"],
     "township_name": ["township_name", "မြို့နယ်အမည်"],
     "village_tract": ["village_tract", "ကျေးရွာအုပ်စု"],
@@ -73,6 +74,7 @@ FIELD_ALIASES = {
     "livestock_summary": ["livestock_summary", "မွေးမြူရေးအကျဉ်းချုပ်"],
     "general_remarks": ["general_remarks", "အထွေထွေမှတ်ချက်"],
 
+    # Livelihood repeat
     "livelihood_type": ["livelihood_type", "အသက်မွေးလုပ်ငန်းအမျိုးအစား"],
     "livelihood_name": ["livelihood_name", "လုပ်ငန်းအမည်"],
     "livelihood_household_involved": ["livelihood_household_involved", "ပါဝင်သော အိမ်ထောင်စုအရေအတွက်"],
@@ -81,6 +83,7 @@ FIELD_ALIASES = {
     "livelihood_condition": ["livelihood_condition", "လုပ်ငန်းအခြေအနေ"],
     "livelihood_challenges": ["livelihood_challenges", "စိန်ခေါ်ချက်များ"],
 
+    # Agriculture repeat
     "crop_type": ["crop_type", "သီးနှံအမျိုးအစား"],
     "land_area_acre": ["land_area_acre", "စိုက်ပျိုးမြေဧက"],
     "average_yield": ["average_yield", "ပျမ်းမျှထွက်နှုန်း"],
@@ -88,11 +91,13 @@ FIELD_ALIASES = {
     "season_type": ["season_type", "စိုက်ရာသီ"],
     "agriculture_challenges": ["agriculture_challenges", "စိုက်ပျိုးရေးစိန်ခေါ်ချက်များ"],
 
+    # Livestock repeat
     "livestock_type": ["livestock_type", "မွေးမြူရေးအမျိုးအစား"],
     "average_output": ["average_output", "ထွက်နှုန်း/ရလဒ်"],
     "livestock_condition": ["livestock_condition", "မွေးမြူရေးအခြေအနေ"],
     "livestock_challenges": ["livestock_challenges", "မွေးမြူရေးစိန်ခေါ်ချက်များ"],
 
+    # Hazard repeat and/or main row (new structure moves many fields to main)
     "hazard_type": ["hazard_type", "ဘေးဖြစ်ရပ်အမျိုးအစား"],
     "hazard_date_or_period": ["hazard_date_or_period", "ဖြစ်ပွားသည့်အချိန်"],
     "hazard_description": ["hazard_description", "ဘေးဖြစ်ရပ်အကြောင်းအရာ"],
@@ -106,11 +111,13 @@ FIELD_ALIASES = {
     "food_insecure_months": ["food_insecure_months", "စားနပ်ရိက္ခာမလုံလောက်သည့်လများ"],
     "coping_mechanisms": ["coping_mechanisms", "ဖြေရှင်းနည်း/ကျော်လွှားနည်း"],
     "agriculture_impact": ["agriculture_impact", "စိုက်ပျိုးရေးလုပ်ငန်းများအပေါ်ထိခိုက်မှု"],
-    "agri_yield_status": ["agri_yield_status", "စိုက်ပျိုးထွက်နှုန်းအခြေအနေ"],
+    "agri_yield_status": ["agri_yield_status", "၁၂ လအတွင်း စိုက်ပျိုးထွက်နှုန်းအခြေအနေ", "စိုက်ပျိုးထွက်နှုန်းအခြေအနေ"],
+    "agri_yield_reasons": ["agri_yield_reasons", "စိုက်ပျိုးထွက်နှုန်းနည်းရသည့်အကြောင်းရင်းများ"],
     "agri_vulnerability_factors": ["agri_vulnerability_factors", "စိုက်ပျိုးရေးအပေါ်ထိခိုက်လွယ်သည့်အဓိကအချက်များ"],
     "agri_most_vulnerable_groups": ["agri_most_vulnerable_groups", "ထိခိုက်လွယ်သည့်တောင်သူအမျိုးအစားများ"],
     "livestock_impact": ["livestock_impact", "မွေးမြူရေးလုပ်ငန်းများအပေါ်ထိခိုက်မှု"],
-    "livestock_yield_status": ["livestock_yield_status", "မွေးမြူရေးထွက်နှုန်းအခြေအနေ"],
+    "livestock_yield_status": ["livestock_yield_status", "၁၂ လအတွင်း မွေးမြူရေးထွက်နှုန်းအခြေအနေ", "မွေးမြူရေးထွက်နှုန်းအခြေအနေ"],
+    "livestock_yield_reasons": ["livestock_yield_reasons", "မွေးမြူရေးထွက်နှုန်းနည်းရသည့်အကြောင်းရင်းများ"],
     "livestock_vulnerability_factors": ["livestock_vulnerability_factors", "မွေးမြူရေးအပေါ်ထိခိုက်လွယ်သည့်အဓိကအချက်များ"],
     "vulnerable_group_impact": ["vulnerable_group_impact", "အမျိုးသမီး/ကလေး/မသန်စွမ်း/သက်ကြီးရွယ်အိုများအပေါ်ထိခိုက်မှု"],
     "vulnerable_household_count": ["vulnerable_household_count", "ထိခိုက်လွယ်ဆုံးသောအိမ်ထောင်စုအရေအတွက်"],
@@ -120,6 +127,7 @@ FIELD_ALIASES = {
     "climate_change_pattern": ["climate_change_pattern", "ရာသီဥတုပြောင်းလဲမှုပုံစံ"],
     "pest_disease_pattern": ["pest_disease_pattern", "ပိုးမွှား/ရောဂါပုံစံနှင့် အကြောင်းရင်း"],
 
+    # Seasonal calendar
     "calendar_category": ["calendar_category", "အမျိုးအစား"],
     "calendar_item_name": ["calendar_item_name", "အကြောင်းအရာအမည်"],
     "active_months": ["active_months", "သက်ဆိုင်သည့်လများ"],
@@ -127,6 +135,7 @@ FIELD_ALIASES = {
     "low_months": ["low_months", "အနည်းဆုံး/အနိမ့်ဆုံးဖြစ်သည့်လများ"],
     "calendar_notes": ["calendar_notes", "ရှင်းလင်းချက်"],
 
+    # Ranking
     "ranking_category": ["ranking_category", "ကဏ္ဍ"],
     "option_name": ["option_name", "လုပ်ငန်း/အဆိုပြုချက်အမည်"],
     "score": ["score", "ရမှတ်"],
@@ -174,6 +183,7 @@ TEXT = {
         "location": "Location and Natural Setting",
         "population": "Population and Social Services",
         "infrastructure": "Infrastructure and Public Services",
+        "hazard_summary": "Village-level hazard and vulnerability summary",
         "livelihood_activities": "Livelihood activities",
         "livelihood_conditions": "Livelihood conditions and challenges",
         "agri_activities": "Agriculture activities",
@@ -221,8 +231,8 @@ TEXT = {
             "Challenges": "Challenges", "Crop type": "Crop type", "Land area (acre)": "Land area (acre)", "Average yield": "Average yield",
             "Yield unit": "Yield unit", "Season type": "Season type", "Livestock type": "Livestock type", "Average output": "Average output",
             "Hazard type": "Hazard type", "Date / period": "Date / period", "Food availability status": "Food availability status",
-            "Food insecure months": "Food insecure months", "Agri yield status": "Agri yield status", "Livestock yield status": "Livestock yield status",
-            "Vulnerable household count": "Vulnerable household count", "Hazard description": "Hazard description", "Physical impact": "Physical impact",
+            "Food insecure months": "Food insecure months", "Agri yield status": "Agri yield status", "Agri yield reasons": "Reasons for low agri yield",
+            "Livestock yield status": "Livestock yield status", "Livestock yield reasons": "Reasons for low livestock yield", "Vulnerable household count": "Vulnerable household count", "Hazard description": "Hazard description", "Physical impact": "Physical impact",
             "Psychosocial impact": "Psychosocial impact", "Economic impact": "Economic impact", "Environmental impact": "Environmental impact",
             "Land / water impact": "Land / water impact", "Household expenditure impact": "Household expenditure impact", "Coping mechanisms": "Coping mechanisms",
             "Agriculture impact": "Agriculture impact", "Agriculture vulnerability factors": "Agriculture vulnerability factors", "Most vulnerable groups in agriculture": "Most vulnerable groups in agriculture",
@@ -245,6 +255,7 @@ TEXT = {
         "location": "တည်နေရာနှင့် သဘာဝပတ်ဝန်းကျင်",
         "population": "လူဦးရေ၊ လူမှုရေးနှင့် အခြေခံဝန်ဆောင်မှုများ",
         "infrastructure": "အခြေခံအဆောက်အဦနှင့် အများပြည်သူဝန်ဆောင်မှုများ",
+        "hazard_summary": "ကျေးရွာအဆင့် ဘေးအန္တရာယ်နှင့် ထိခိုက်လွယ်မှုအကျဉ်းချုပ်",
         "livelihood_activities": "အသက်မွေးလုပ်ငန်းအချက်အလက်များ",
         "livelihood_conditions": "အသက်မွေးလုပ်ငန်းအခြေအနေနှင့် စိန်ခေါ်ချက်များ",
         "agri_activities": "စိုက်ပျိုးရေးအချက်အလက်များ",
@@ -290,8 +301,8 @@ TEXT = {
             "Income period": "ဝင်ငွေကာလ", "Condition": "အခြေအနေ", "Challenges": "စိန်ခေါ်ချက်များ", "Crop type": "သီးနှံအမျိုးအစား", "Land area (acre)": "စိုက်ပျိုးမြေဧက",
             "Average yield": "ပျမ်းမျှထွက်နှုန်း", "Yield unit": "ထွက်နှုန်းယူနစ်", "Season type": "စိုက်ရာသီ", "Livestock type": "မွေးမြူရေးအမျိုးအစား", "Average output": "ထွက်နှုန်း/ရလဒ်",
             "Hazard type": "ဘေးဖြစ်ရပ်အမျိုးအစား", "Date / period": "ဖြစ်ပွားသည့်အချိန်", "Food availability status": "၁၂ လအတွင်း စားနပ်ရိက္ခာရရှိမှုအခြေအနေ",
-            "Food insecure months": "စားနပ်ရိက္ခာမလုံလောက်သည့်လများ", "Agri yield status": "စိုက်ပျိုးထွက်နှုန်းအခြေအနေ", "Livestock yield status": "မွေးမြူရေးထွက်နှုန်းအခြေအနေ",
-            "Vulnerable household count": "ထိခိုက်လွယ်ဆုံးသောအိမ်ထောင်စုအရေအတွက်", "Hazard description": "ဘေးဖြစ်ရပ်အကြောင်းအရာ", "Physical impact": "ရုပ်ပိုင်းထိခိုက်မှု",
+            "Food insecure months": "စားနပ်ရိက္ခာမလုံလောက်သည့်လများ", "Agri yield status": "၁၂ လအတွင်း စိုက်ပျိုးထွက်နှုန်းအခြေအနေ", "Agri yield reasons": "စိုက်ပျိုးထွက်နှုန်းနည်းရသည့်အကြောင်းရင်းများ",
+            "Livestock yield status": "၁၂ လအတွင်း မွေးမြူရေးထွက်နှုန်းအခြေအနေ", "Livestock yield reasons": "မွေးမြူရေးထွက်နှုန်းနည်းရသည့်အကြောင်းရင်းများ", "Vulnerable household count": "ထိခိုက်လွယ်ဆုံးသောအိမ်ထောင်စုအရေအတွက်", "Hazard description": "ဘေးဖြစ်ရပ်အကြောင်းအရာ", "Physical impact": "ရုပ်ပိုင်းထိခိုက်မှု",
             "Psychosocial impact": "စိတ်ပိုင်းထိခိုက်မှု", "Economic impact": "အလုပ်အကိုင်နှင့် စီးပွားရေးထိခိုက်မှု", "Environmental impact": "သဘာဝပတ်ဝန်းကျင်ထိခိုက်မှု", "Land / water impact": "မြေနှင့် ရေအရင်းအမြစ်ထိခိုက်မှု",
             "Household expenditure impact": "မိသားစုအသုံးစရိတ်အပေါ်ထိခိုက်မှု", "Coping mechanisms": "ဖြေရှင်းနည်း/ကျော်လွှားနည်း", "Agriculture impact": "စိုက်ပျိုးရေးလုပ်ငန်းများအပေါ်ထိခိုက်မှု",
             "Agriculture vulnerability factors": "စိုက်ပျိုးရေးအပေါ်ထိခိုက်လွယ်သည့်အဓိကအချက်များ", "Most vulnerable groups in agriculture": "ထိခိုက်လွယ်သည့်တောင်သူအမျိုးအစားများ", "Livestock impact": "မွေးမြူရေးလုပ်ငန်းများအပေါ်ထိခိုက်မှု",
@@ -324,14 +335,17 @@ def getv(obj, canonical: str, default="-"):
     return default
 
 
-def hascol(df: pd.DataFrame, canonical: str) -> bool:
-    return any(c in df.columns for c in FIELD_ALIASES.get(canonical, [canonical]))
-
-
 def getcol(df: pd.DataFrame, canonical: str):
     for col in FIELD_ALIASES.get(canonical, [canonical]):
         if col in df.columns:
             return col
+    return None
+
+
+def find_main_sheet(workbook: Dict[str, pd.DataFrame]) -> str | None:
+    for name in MAIN_SHEET_CANDIDATES:
+        if name in workbook:
+            return name
     return None
 
 
@@ -480,7 +494,7 @@ def add_heading(doc, text, level=1):
     return p
 
 
-def add_kv_table(doc, pairs, widths=(2.3, 4.7)):
+def add_kv_table(doc, pairs, widths=(2.35, 4.65)):
     table = doc.add_table(rows=0, cols=2)
     table.autofit = False
     for key, value in pairs:
@@ -676,33 +690,68 @@ def section_livestock(doc, row, child_df, lang: str):
             doc.add_paragraph()
 
 
-def section_hazard(doc, child_df, lang: str):
+def hazard_summary_value(main_row, child_df, canonical):
+    main_value = getv(main_row, canonical, default="-")
+    if main_value != "-":
+        return main_value
+    if child_df is not None and not child_df.empty:
+        for _, child_row in child_df.iterrows():
+            child_value = getv(child_row, canonical, default="-")
+            if child_value != "-":
+                return child_value
+    return "-"
+
+
+def section_hazard(doc, main_row, child_df, lang: str):
     add_heading(doc, tr(lang, "sec5"), level=1)
+
+    summary_pairs = [
+        (label(lang, "Food availability status"), hazard_summary_value(main_row, child_df, "food_availability_status")),
+        (label(lang, "Food insecure months"), month_list_from_row(main_row if hazard_summary_value(main_row, child_df, "food_insecure_months") != "-" else (child_df.iloc[0] if not child_df.empty else main_row), "food_insecure_months")),
+        (label(lang, "Agri yield status"), hazard_summary_value(main_row, child_df, "agri_yield_status")),
+        (label(lang, "Agri yield reasons"), hazard_summary_value(main_row, child_df, "agri_yield_reasons")),
+        (label(lang, "Agriculture vulnerability factors"), hazard_summary_value(main_row, child_df, "agri_vulnerability_factors")),
+        (label(lang, "Most vulnerable groups in agriculture"), hazard_summary_value(main_row, child_df, "agri_most_vulnerable_groups")),
+        (label(lang, "Livestock yield status"), hazard_summary_value(main_row, child_df, "livestock_yield_status")),
+        (label(lang, "Livestock yield reasons"), hazard_summary_value(main_row, child_df, "livestock_yield_reasons")),
+        (label(lang, "Livestock vulnerability factors"), hazard_summary_value(main_row, child_df, "livestock_vulnerability_factors")),
+        (label(lang, "Vulnerable household count"), hazard_summary_value(main_row, child_df, "vulnerable_household_count")),
+        (label(lang, "Vulnerable root causes"), hazard_summary_value(main_row, child_df, "vulnerable_root_causes")),
+        (label(lang, "Climate change pattern"), hazard_summary_value(main_row, child_df, "climate_change_pattern")),
+        (label(lang, "Pest / disease pattern"), hazard_summary_value(main_row, child_df, "pest_disease_pattern")),
+    ]
+    if any(v != "-" for _, v in summary_pairs):
+        add_heading(doc, tr(lang, "hazard_summary"), level=2)
+        add_kv_table(doc, summary_pairs)
+
     if child_df.empty:
         doc.add_paragraph(tr(lang, "no_data"))
         return
+
     for i, (_, row) in enumerate(child_df.iterrows(), start=1):
         add_heading(doc, tr(lang, "hazard").format(i=i, name=clean_text(getv(row, 'hazard_type'))), level=2)
         add_kv_table(doc, [
             (label(lang, "Hazard type"), getv(row, "hazard_type")),
             (label(lang, "Date / period"), getv(row, "hazard_date_or_period")),
-            (label(lang, "Food availability status"), getv(row, "food_availability_status")),
-            (label(lang, "Food insecure months"), month_list_from_row(row, "food_insecure_months")),
-            (label(lang, "Agri yield status"), getv(row, "agri_yield_status")),
-            (label(lang, "Livestock yield status"), getv(row, "livestock_yield_status")),
-            (label(lang, "Vulnerable household count"), getv(row, "vulnerable_household_count")),
         ])
         for display_key, canonical in [
             ("Hazard description", "hazard_description"), ("Physical impact", "physical_impact"), ("Psychosocial impact", "psychosocial_impact"),
             ("Economic impact", "economic_impact"), ("Environmental impact", "environmental_impact"), ("Land / water impact", "land_water_impact"),
-            ("Household expenditure impact", "household_expenditure_impact"), ("Coping mechanisms", "coping_mechanisms"), ("Agriculture impact", "agriculture_impact"),
-            ("Agriculture vulnerability factors", "agri_vulnerability_factors"), ("Most vulnerable groups in agriculture", "agri_most_vulnerable_groups"),
-            ("Livestock impact", "livestock_impact"), ("Livestock vulnerability factors", "livestock_vulnerability_factors"), ("Vulnerable group impact", "vulnerable_group_impact"),
-            ("Vulnerable root causes", "vulnerable_root_causes"), ("Community group impact", "community_group_impact"), ("Community recovery actions", "community_recovery_actions"),
-            ("Climate change pattern", "climate_change_pattern"), ("Pest / disease pattern", "pest_disease_pattern")
+            ("Household expenditure impact", "household_expenditure_impact"), ("Agriculture impact", "agriculture_impact"),
+            ("Livestock impact", "livestock_impact"), ("Vulnerable group impact", "vulnerable_group_impact"),
+            ("Community group impact", "community_group_impact"), ("Community recovery actions", "community_recovery_actions")
         ]:
             add_paragraph_text(doc, label(lang, display_key), getv(row, canonical))
         doc.add_paragraph()
+
+    village_level_extras = [
+        ("Coping mechanisms", "coping_mechanisms"),
+    ]
+    for display_key, canonical in village_level_extras:
+        value = hazard_summary_value(main_row, child_df, canonical)
+        if value != "-":
+            add_paragraph_text(doc, label(lang, display_key), value)
+            doc.add_paragraph()
 
 
 def section_seasonal_calendar(doc, child_df, lang: str):
@@ -779,7 +828,7 @@ def build_village_doc(workbook: Dict[str, pd.DataFrame], row: pd.Series, lang: s
     section_livelihood(doc, row, children["livelihood_repeat"], lang)
     section_agri(doc, row, children["agriculture_repeat"], lang)
     section_livestock(doc, row, children["livestock_repeat"], lang)
-    section_hazard(doc, children["hazard_repeat"], lang)
+    section_hazard(doc, row, children["hazard_repeat"], lang)
     section_seasonal_calendar(doc, children["seasonal_calendar_repeat"], lang)
     section_priority_ranking(doc, children["priority_ranking_repeat"], lang)
 
@@ -790,9 +839,10 @@ def build_village_doc(workbook: Dict[str, pd.DataFrame], row: pd.Series, lang: s
 
 
 def generate_reports(workbook: Dict[str, pd.DataFrame]):
-    if MAIN_SHEET not in workbook:
-        raise ValueError(f"Main sheet '{MAIN_SHEET}' was not found.")
-    main_df = workbook[MAIN_SHEET].copy()
+    main_sheet = find_main_sheet(workbook)
+    if not main_sheet:
+        raise ValueError(f"Main sheet not found. Expected one of: {', '.join(MAIN_SHEET_CANDIDATES)}")
+    main_df = workbook[main_sheet].copy()
     if "_index" not in main_df.columns:
         raise ValueError("Main sheet must contain '_index' column.")
     lang = detect_language(main_df)
